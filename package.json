@@ -1,0 +1,49 @@
+{
+  "name": "arcguard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ArcGuard — Secure stablecoin payment requests on Arc Testnet",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "db:init": "tsx db/init.ts",
+    "compile": "hardhat compile",
+    "test:contract": "hardhat test",
+    "deploy:arc": "hardhat run scripts/deploy.ts --network arcTestnet",
+    "node:local": "hardhat node"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.5.0",
+    "clsx": "^2.1.1",
+    "date-fns": "^4.1.0",
+    "ethers": "^6.13.4",
+    "framer-motion": "^11.11.17",
+    "jsqr": "^1.4.0",
+    "lucide-react": "^0.454.0",
+    "next": "^15.5.22",
+    "pdf-lib": "^1.17.1",
+    "qrcode": "^1.5.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwind-merge": "^2.5.4",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@openzeppelin/contracts": "^5.1.0",
+    "@types/better-sqlite3": "^7.6.11",
+    "@types/node": "^22.9.0",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "autoprefixer": "^10.4.20",
+    "dotenv": "^16.4.5",
+    "hardhat": "^2.22.15",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.14",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}

@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: ui-sans-serif, "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-body: ui-sans-serif, "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+* {
+  border-color: theme("colors.ink.100");
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(34, 169, 133, 0.06), transparent 40%),
+    radial-gradient(circle at 100% 8%, rgba(24, 27, 36, 0.04), transparent 35%);
+  background-attachment: fixed;
+}
+
+.card {
+  @apply rounded-2xl border border-ink-100 bg-white shadow-card;
+}
+
+.font-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature motif: the "escrow seal" — a two-tick lock mark used wherever a
+   payment has been secured/settled (accept flow, receipts, completed rows). */
+.escrow-seal {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.escrow-seal::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  border: 1.5px dashed rgba(34, 169, 133, 0.35);
+}
+
+::selection {
+  background: rgba(34, 169, 133, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------------------------------------------------------------------- *
+ * Dark mode
+ *
+ * The app's structural chrome (cards, inputs, borders, body/heading text)
+ * is built almost entirely from the `ink-*` / `white` / `surface` Tailwind
+ * tokens, and colored accents (status badges, the arc-* palette) already
+ * read fine on a dark background. Rather than adding `dark:` variants to
+ * every component, we flip that shared token set here, scoped under
+ * `.dark` on <html>. `!important` keeps this above the (equal-specificity)
+ * light-mode utility classes without needing to touch every file.
+ * ---------------------------------------------------------------------- */
+.dark {
+  color-scheme: dark;
+}
+.dark body {
+  background-color: #0b0d12;
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(34, 169, 133, 0.09), transparent 40%),
+    radial-gradient(circle at 100% 8%, rgba(255, 255, 255, 0.03), transparent 35%);
+}
+.dark .card,
+.dark .bg-white {
+  background-color: #12141c !important;
+}
+.dark .bg-surface {
+  background-color: #0b0d12 !important;
+}
+.dark .bg-ink-50 {
+  background-color: #1a1d27 !important;
+}
+.dark .bg-ink-100 {
+  background-color: #232734 !important;
+}
+.dark .border-ink-100 {
+  border-color: #232734 !important;
+}
+.dark .border-ink-200 {
+  border-color: #333849 !important;
+}
+.dark .text-ink-900 {
+  color: #f3f4f6 !important;
+}
+.dark .text-ink-800 {
+  color: #e5e7eb !important;
+}
+.dark .text-ink-700 {
+  color: #d1d5db !important;
+}
+.dark .text-ink-600 {
+  color: #b7bdc9 !important;
+}
+.dark .text-ink-500 {
+  color: #9aa1b0 !important;
+}
+.dark .text-ink-400 {
+  color: #7d8494 !important;
+}
+.dark .text-ink-300 {
+  color: #646b7a !important;
+}
+.dark .hover\:bg-ink-50:hover {
+  background-color: #1a1d27 !important;
+}
+.dark .bg-surface\/85 {
+  background-color: rgba(11, 13, 18, 0.85) !important;
+}
+.dark ::selection {
+  background: rgba(34, 169, 133, 0.28);
+}
+.dark input,
+.dark textarea {
+  color-scheme: dark;
+}
